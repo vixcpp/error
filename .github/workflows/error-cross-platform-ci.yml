@@ -110,8 +110,7 @@ jobs:
         shell: bash
         run: |
           set -euxo pipefail
-          brew update
-          brew install ninja cppcheck llvm || true
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install ninja
 
       - name: Configure environment (Unix)
         if: runner.os != 'Windows'
