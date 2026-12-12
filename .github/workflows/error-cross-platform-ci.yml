@@ -59,7 +59,7 @@ jobs:
             cxx: g++
             build_type: Release
 
-          - os: macos-14
+          - os: macos-15
             compiler: clang
             cc: clang
             cxx: clang++
