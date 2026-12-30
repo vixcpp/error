@@ -1,0 +1,23 @@
+format = 2
+
+[project]
+name = "vix-error"
+cxx-standard = "c++20"
+
+[[targets]]
+name = "error"
+kind = "interface"
+includes = { interface = ["include"] }
+
+[[targets]]
+name = "error-test"
+kind = "executable"
+default-build = false
+sources = ["test/error_test.cpp"]
+uses = { private = ["error"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "error-test"
+target = "error-test"
+timeout-ms = 10000
